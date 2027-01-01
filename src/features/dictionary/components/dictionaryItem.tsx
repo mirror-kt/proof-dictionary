@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { gitHubOwner, githubDefaultBranch, githubRepo } from "@/const/github";
 import type { Dictionary } from "../utils/loadDictionaries";
+import { CopyLinkButton } from "./copyLinkButton";
 
 export type DictionaryItemProps = {
   dictionary: Dictionary;
@@ -48,6 +49,7 @@ export function DictionaryItem({ dictionary }: DictionaryItemProps) {
           ))}
         </div>
         <div className="flex shrink-0 text-muted-foreground">
+          <CopyLinkButton id={dictionary.id} name={name} />
           <Button variant="ghost" size="icon-sm" asChild>
             <a
               href={`https://github.com/search?q=repo%3A${gitHubOwner}%2F${githubRepo}+${dictionary.id}&type=code`}
