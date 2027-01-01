@@ -7,8 +7,6 @@ import type { Dictionary } from "../utils/loadDictionaries";
 
 export type DictionaryItemProps = {
   dictionary: Dictionary;
-  /** ページ内で一意な見出しのID */
-  anchorId: string;
 };
 
 function Code({ children }: { children: string }) {
@@ -29,7 +27,7 @@ function Arrow() {
   );
 }
 
-export function DictionaryItem({ dictionary, anchorId }: DictionaryItemProps) {
+export function DictionaryItem({ dictionary }: DictionaryItemProps) {
   const { name, description, expected, patterns, allows, specs, tags } =
     dictionary;
 
@@ -39,7 +37,7 @@ export function DictionaryItem({ dictionary, anchorId }: DictionaryItemProps) {
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <h2
             className="scroll-mt-32 text-xl font-semibold wrap-anywhere lg:scroll-mt-24"
-            id={anchorId}
+            id={dictionary.id}
           >
             {name}
           </h2>

@@ -9,16 +9,6 @@ import { mount } from "@/mount";
 
 const allTags = [...new Set(dictionaries.flatMap((d) => d.tags ?? []))];
 
-// 同じIDを持つ辞書があるため、2件目以降は連番を付けてリンク先を区別する
-const seenIds = new Map<string, number>();
-const anchorIds = new Map(
-  dictionaries.map((d) => {
-    const n = (seenIds.get(d.id) ?? 0) + 1;
-    seenIds.set(d.id, n);
-    return [d.name, n === 1 ? d.id : `${d.id}-${n}`];
-  }),
-);
-
 function Home() {
   const [query, setQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -59,11 +49,7 @@ function Home() {
       <main className="mx-auto flex max-w-6xl gap-10 px-4 py-8 md:px-8">
         <div className="dict min-w-0 flex-1">
           {filtered.map((d) => (
-            <DictionaryItem
-              dictionary={d}
-              anchorId={anchorIds.get(d.name) ?? d.id}
-              key={d.name}
-            />
+            <DictionaryItem dictionary={d} key={d.id} />
           ))}
           {filtered.length === 0 && (
             <div className="space-y-4 py-16 text-center">
@@ -81,7 +67,7 @@ function Home() {
           )}
         </div>
         <div className="hidden w-52 shrink-0 lg:block">
-          <Toc key={filtered.map((d) => d.name).join("\n")} />
+          <Toc key={filtered.map((d) => d.id).join("\n")} />
         </div>
       </main>
     </>
