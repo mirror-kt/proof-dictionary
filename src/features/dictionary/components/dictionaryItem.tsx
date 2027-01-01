@@ -37,7 +37,7 @@ export function DictionaryItem({ dictionary }: DictionaryItemProps) {
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <h2
-            className="scroll-mt-32 text-xl font-semibold wrap-anywhere lg:scroll-mt-24"
+            className="scroll-mt-28 text-xl font-semibold wrap-anywhere"
             id={dictionary.id}
           >
             {name}
