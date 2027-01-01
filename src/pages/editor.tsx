@@ -5,6 +5,6 @@ mount(
   <iframe
     title="Proofdict Editor"
     src={`https://proofdict.github.io/editor/?owner=${gitHubOwner}&repo=${githubRepo}&branch=${githubDefaultBranch}`}
-    className="w-screen h-screen external-iframe"
+    className="block h-[calc(100dvh-4rem-1px)] w-full external-iframe"
   />,
 );
