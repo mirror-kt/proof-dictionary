@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import yaml from "js-yaml";
+import { load } from "js-yaml";
 import * as v from "valibot";
 
 const TestCaseSchema = v.object({
@@ -34,7 +34,7 @@ export async function loadDictionaries(): Promise<Array<Dictionary>> {
 
       return {
         name: fileName.replace(/\.ya?ml$/, ""),
-        ...(yaml.load(content.toString()) as object),
+        ...(load(content.toString()) as object),
       };
     }),
   );
