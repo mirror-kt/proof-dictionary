@@ -11,6 +11,7 @@
   },
   "formatter": {
     "enabled": true,
+    "includes": ["**", "!_data"],
     "indentStyle": "space",
     "indentWidth": 2
   },
