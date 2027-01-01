@@ -130,8 +130,11 @@
   @apply border-foreground font-medium text-foreground;
 }
 
-/* ダークモード時に外部iframeを反転 */
-[data-theme="dark"] .external-iframe,
+/*
+ * ダークモード時に外部iframeを反転する。
+ * 白背景は反転で黒になり、screen合成で黒が透けてページの背景色と揃う
+ */
 .dark .external-iframe {
-  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
