@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react";
 import Linkify from "linkify-react";
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -17,14 +16,15 @@ export type DictionaryItemProps = {
   dictionary: Dictionary;
 };
 
-export async function DictionaryItem({ dictionary }: DictionaryItemProps) {
+export function DictionaryItem({ dictionary }: DictionaryItemProps) {
   return (
     <div className="my-4 space-y-3">
       <h2 className="text-2xl font-semibold" id={dictionary.id}>
         {dictionary.name}
-        <Link
+        <a
           href={`https://github.com/search?q=repo%3A${gitHubOwner}%2F${githubRepo}+${dictionary.id}&type=code`}
           target="_blank"
+          rel="noopener"
         >
           <Icon
             icon="ic:baseline-search"
@@ -32,10 +32,11 @@ export async function DictionaryItem({ dictionary }: DictionaryItemProps) {
             inline
             className="text-blue-600 hover:text-blue-800 visited:text-purple-600"
           />
-        </Link>
-        <Link
+        </a>
+        <a
           href={`https://proofdict.github.io/editor/?owner=${gitHubOwner}&repo=${githubRepo}&branch=${githubDefaultBranch}&dictionaryContent=${encodeURI(JSON.stringify(dictionary))}`}
           target="_blank"
+          rel="noopener"
         >
           <Icon
             icon="ic:baseline-edit"
@@ -43,7 +44,7 @@ export async function DictionaryItem({ dictionary }: DictionaryItemProps) {
             inline
             className="text-blue-600 hover:text-blue-800 visited:text-purple-600"
           />
-        </Link>
+        </a>
       </h2>
       {dictionary.tags && (
         <>
@@ -61,7 +62,7 @@ export async function DictionaryItem({ dictionary }: DictionaryItemProps) {
         <Linkify
           options={{
             tagName: {
-              url: () => Link,
+              url: "a",
             },
             target: "_blank",
           }}
