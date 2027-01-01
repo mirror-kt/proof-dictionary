@@ -1,15 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import tocbot from "tocbot";
 
+/** 見出しは初期化時に読み取るため、一覧が変わるときは key を変えて作り直すこと */
 function Toc() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     // Tocbotの初期化
     tocbot.init({
       tocSelector: ".toc", // 目次の表示部分のクラス
       contentSelector: ".dict", // 目次を生成する対象のクラス
       headingSelector: "h2", // 目次に表示する見出しのタグ
-      scrollSmoothOffset: -100,
+      // 上部に固定した検索欄に見出しが隠れないようにする
+      scrollSmoothOffset: -96,
       headingsOffset: 100,
+      // 現在地が目次の表示範囲に入るように追従させる
+      // @ts-expect-error 実際は要素を受け取るが、tocbotの型定義はnullのみになっている
+      tocScrollingWrapper: wrapperRef.current,
+      tocScrollOffset: 120,
     });
 
     // コンポーネントがアンマウントされたときにTocbotを破棄
@@ -17,8 +25,11 @@ function Toc() {
   }, []);
 
   return (
-    <div className="sticky top-0 pt-16 ml-8 max-h-screen overflow-y-scroll">
-      <nav className="toc px-0 pb-8 text-base"></nav>
+    <div
+      ref={wrapperRef}
+      className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto"
+    >
+      <nav className="toc text-sm" aria-label="目次" />
     </div>
   );
 }

@@ -121,6 +121,14 @@
   }
 }
 
+/* tocbot が生成する目次リンク */
+.toc .toc-link {
+  @apply block border-l-2 py-1 pl-3 text-muted-foreground wrap-anywhere hover:text-foreground;
+}
+.toc .is-active-link {
+  @apply border-foreground font-medium text-foreground;
+}
+
 /* ダークモード時に外部iframeを反転 */
 [data-theme="dark"] .external-iframe,
 .dark .external-iframe {

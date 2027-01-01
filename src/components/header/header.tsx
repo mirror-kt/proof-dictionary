@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import { ColorThemeToggle } from "@/components/theme/mode-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -9,58 +10,59 @@ import {
 } from "@/components/ui/sheet";
 import { gitHubOwner, githubRepo } from "@/const/github";
 
+const linkClass = "underline-offset-4 hover:underline";
+
+function NavLinks() {
+  return (
+    <>
+      <a href="/" className={linkClass}>
+        辞書
+      </a>
+      <a href="/editor" className={linkClass}>
+        エディター
+      </a>
+      <a
+        href={`https://github.com/${gitHubOwner}/${githubRepo}`}
+        target="_blank"
+        rel="noopener"
+        className={linkClass}
+      >
+        <Icon mode="style" icon="octicon:mark-github-16" inline /> GitHub
+      </a>
+    </>
+  );
+}
+
 export function Header() {
   return (
-    <header className="max-w-full mx-4 md:mx-10 top-0 z-50 flex border-b dark:bg-gray-800 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between">
-        {/* Middle: ナビゲーション（PC表示時） */}
-        <nav className="hidden md:flex items-center gap-6 text-xl">
-          <h1 className="text-3xl">
-            <a href="/" className="hover:text-primary">
-              proof-dictionary
-            </a>
-          </h1>
-        </nav>
+    <header className="border-b">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
+        <h1 className="text-xl font-semibold md:text-2xl">
+          <a href="/">proof-dictionary</a>
+        </h1>
 
-        <div className="hidden md:block">
-          <nav className="flex items-center gap-6">
-            <div>
-              <a href="/editor" className="hover:text-primary">
-                Editor
-              </a>
-            </div>
-            <div>
-              <a
-                href={`https://github.com/${gitHubOwner}/${githubRepo}`}
-                target="_blank"
-                rel="noopener"
-              >
-                <Icon mode="style" icon="octicon:mark-github-16" inline />{" "}
-                {gitHubOwner}/{githubRepo}
-              </a>
-            </div>
+        <div className="flex items-center gap-2">
+          <nav className="mr-2 hidden items-center gap-6 md:flex">
+            <NavLinks />
           </nav>
-        </div>
-
-        {/* Mobile Menu */}
-        <div className="md:hidden">
+          <ColorThemeToggle />
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Icon icon="ic:baseline-menu" className="h-5 w-5" inline />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="メニューを開く"
+              >
+                <Icon icon="ic:baseline-menu" className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="dark:bg-gray-800">
+            <SheetContent side="right" aria-describedby={undefined}>
               <SheetHeader>
                 <SheetTitle>proof-dictionary</SheetTitle>
               </SheetHeader>
               <nav className="mx-4 flex flex-col gap-4">
-                <a href="/" className="hover:text-primary">
-                  Dictionaries
-                </a>
-                <a href="/editor" className="hover:text-primary">
-                  Editor
-                </a>
+                <NavLinks />
               </nav>
             </SheetContent>
           </Sheet>
