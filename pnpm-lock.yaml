@@ -78,9 +78,6 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4
         version: 4.3.5
-      '@types/js-yaml':
-        specifier: ^4
-        version: 4.0.9
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
@@ -1313,9 +1310,6 @@ packages:
 
   '@types/js-yaml@3.12.10':
     resolution: {integrity: sha512-/Mtaq/wf+HxXpvhzFYzrzCqNRcA958sW++7JOFC8nPrZcvfi/TrzOaaGbvt27ltJB2NQbHVAg5a1wUCsyMH7NA==}
-
-  '@types/js-yaml@4.0.9':
-    resolution: {integrity: sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg==}
 
   '@types/meow@5.0.0':
     resolution: {integrity: sha512-csdM22P8TFF5KwuHseifUBOzWiGtiLfYmQosrKPGpA/xdK3o3PNo3+4YOpiJ5BQBshwO2kuhdJ7NoAitQ6m/jg==}
@@ -3143,8 +3137,6 @@ snapshots:
       globby: 10.0.2
 
   '@types/js-yaml@3.12.10': {}
-
-  '@types/js-yaml@4.0.9': {}
 
   '@types/meow@5.0.0':
     dependencies:
