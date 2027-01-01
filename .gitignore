@@ -16,8 +16,10 @@
 # vite
 /dist/
 
-# wrangler
+# cloudflare
+/.cloudflare/
 /.wrangler/
+.dev.vars*
 
 # production
 /build
