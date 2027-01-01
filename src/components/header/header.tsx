@@ -1,5 +1,4 @@
 import { Icon } from "@iconify/react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -17,27 +16,28 @@ export function Header() {
         {/* Middle: ナビゲーション（PC表示時） */}
         <nav className="hidden md:flex items-center gap-6 text-xl">
           <h1 className="text-3xl">
-            <Link href="/" className="hover:text-primary">
+            <a href="/" className="hover:text-primary">
               proof-dictionary
-            </Link>
+            </a>
           </h1>
         </nav>
 
         <div className="hidden md:block">
           <nav className="flex items-center gap-6">
             <div>
-              <Link href="/editor" className="hover:text-primary">
+              <a href="/editor" className="hover:text-primary">
                 Editor
-              </Link>
+              </a>
             </div>
             <div>
-              <Link
+              <a
                 href={`https://github.com/${gitHubOwner}/${githubRepo}`}
                 target="_blank"
+                rel="noopener"
               >
                 <Icon mode="style" icon="octicon:mark-github-16" inline />{" "}
                 {gitHubOwner}/{githubRepo}
-              </Link>
+              </a>
             </div>
           </nav>
         </div>
@@ -55,12 +55,12 @@ export function Header() {
                 <SheetTitle>proof-dictionary</SheetTitle>
               </SheetHeader>
               <nav className="mx-4 flex flex-col gap-4">
-                <Link href="/" className="hover:text-primary">
+                <a href="/" className="hover:text-primary">
                   Dictionaries
-                </Link>
-                <Link href="/editor" className="hover:text-primary">
+                </a>
+                <a href="/editor" className="hover:text-primary">
                   Editor
-                </Link>
+                </a>
               </nav>
             </SheetContent>
           </Sheet>
