@@ -78,21 +78,22 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* 背景は gray-800。ほかの色も Tailwind の gray に揃える */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: oklch(27.8% 0.033 256.848);
+  --foreground: oklch(98.5% 0.002 247.839);
+  --card: oklch(21% 0.034 264.665);
+  --card-foreground: oklch(98.5% 0.002 247.839);
+  --popover: oklch(21% 0.034 264.665);
+  --popover-foreground: oklch(98.5% 0.002 247.839);
   --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --primary-foreground: oklch(21% 0.034 264.665);
+  --secondary: oklch(37.3% 0.034 259.733);
+  --secondary-foreground: oklch(98.5% 0.002 247.839);
+  --muted: oklch(37.3% 0.034 259.733);
+  --muted-foreground: oklch(70.7% 0.022 261.325);
+  --accent: oklch(37.3% 0.034 259.733);
+  --accent-foreground: oklch(98.5% 0.002 247.839);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
