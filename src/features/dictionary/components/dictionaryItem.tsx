@@ -3,6 +3,7 @@ import Linkify from "linkify-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { gitHubOwner, githubDefaultBranch, githubRepo } from "@/const/github";
+import { displayName } from "../utils/displayName";
 import type { Dictionary } from "../utils/loadDictionaries";
 import { CopyLinkButton } from "./copyLinkButton";
 
@@ -29,8 +30,8 @@ function Arrow() {
 }
 
 export function DictionaryItem({ dictionary }: DictionaryItemProps) {
-  const { name, description, expected, patterns, allows, specs, tags } =
-    dictionary;
+  const { description, expected, patterns, allows, specs, tags } = dictionary;
+  const name = displayName(dictionary);
 
   return (
     <article className="space-y-3 border-b py-6 first:pt-0 last:border-b-0">
